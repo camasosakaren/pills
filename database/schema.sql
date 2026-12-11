@@ -1,0 +1,26 @@
+-- I-run sa Neon > SQL Editor
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(60) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(10) NOT NULL DEFAULT 'family' CHECK (role IN ('owner','family')),
+  created_at TIMESTAMP(0) DEFAULT (now() AT TIME ZONE 'Asia/Manila')
+);
+CREATE TABLE IF NOT EXISTS settings (k VARCHAR(40) PRIMARY KEY, v VARCHAR(255) NOT NULL);
+CREATE TABLE IF NOT EXISTS schedule (dose_name VARCHAR(20) PRIMARY KEY, minutes INT NOT NULL);
+INSERT INTO schedule VALUES ('Morning',480),('Afternoon',780),('Evening',1140) ON CONFLICT DO NOTHING;
+CREATE TABLE IF NOT EXISTS device_cmd (
+  id SERIAL PRIMARY KEY,
+  type VARCHAR(10) NOT NULL,
+  value INT NOT NULL DEFAULT 0,
+  done SMALLINT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP(0) DEFAULT (now() AT TIME ZONE 'Asia/Manila')
+);
+CREATE TABLE IF NOT EXISTS dose_log (
+  id SERIAL PRIMARY KEY,
+  dose_name VARCHAR(20) NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  created_at TIMESTAMP(0) DEFAULT (now() AT TIME ZONE 'Asia/Manila')
+);
+CREATE TABLE IF NOT EXISTS sessions (id VARCHAR(128) PRIMARY KEY, data TEXT NOT NULL, expires INT NOT NULL);
